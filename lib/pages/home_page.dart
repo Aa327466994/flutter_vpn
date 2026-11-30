@@ -22,7 +22,7 @@ class HomePage extends StatelessWidget {
             children: [
               Text(text, style: const TextStyle(fontSize: 24)),
               const SizedBox(height: 8),
-              Text(state.selected?.name ?? '没有可用节点'),
+              Text(state.selectedLabel),
               const SizedBox(height: 24),
               FilledButton(
                 onPressed:
