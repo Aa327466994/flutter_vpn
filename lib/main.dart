@@ -10,7 +10,7 @@ void main() {
   final state = AppState(
     nodeSource: FallbackNodeSource(
       HttpNodeSource([
-        'https://raw.githubusercontent.com/你的用户名/my-vpn-nodes/main/nodes.json',
+        'https://raw.githubusercontent.com/Aa327466994/my-vpn-nodes/main/nodes.json',
       ]),
       FakeNodeSource(),
     ),
