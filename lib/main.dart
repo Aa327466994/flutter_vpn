@@ -1,49 +1,62 @@
 import 'package:flutter/material.dart';
+import 'app_state.dart';
+import 'core/node_source.dart';
+import 'core/vpn_controller.dart';
+import 'pages/home_page.dart';
+import 'pages/nodes_page.dart';
+import 'pages/settings_page.dart';
 
-void main() => runApp(const MyApp());
+void main() {
+  final state = AppState(
+    nodeSource: FakeNodeSource(),
+    vpn: FakeVpnController(),
+  )..loadNodes();
+  runApp(MyApp(state: state));
+}
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final AppState state;
+  const MyApp({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'My VPN',
       theme: ThemeData(colorSchemeSeed: Colors.blue, useMaterial3: true),
-      home: const HomePage(),
+      home: Shell(state: state),
     );
   }
 }
 
-class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+class Shell extends StatefulWidget {
+  final AppState state;
+  const Shell({super.key, required this.state});
 
   @override
-  State<HomePage> createState() => _HomePageState();
+  State<Shell> createState() => _ShellState();
 }
 
-class _HomePageState extends State<HomePage> {
-  bool connected = false;
+class _ShellState extends State<Shell> {
+  int index = 0;
 
   @override
   Widget build(BuildContext context) {
+    final pages = [
+      HomePage(state: widget.state),
+      NodesPage(state: widget.state),
+      const SettingsPage(),
+    ];
     return Scaffold(
       appBar: AppBar(title: const Text('My VPN')),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              connected ? '已连接（演示）' : '未连接',
-              style: const TextStyle(fontSize: 24),
-            ),
-            const SizedBox(height: 24),
-            FilledButton(
-              onPressed: () => setState(() => connected = !connected),
-              child: Text(connected ? '断开' : '连接'),
-            ),
-          ],
-        ),
+      body: pages[index],
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: index,
+        onDestinationSelected: (i) => setState(() => index = i),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.power_settings_new), label: '连接'),
+          NavigationDestination(icon: Icon(Icons.public), label: '节点'),
+          NavigationDestination(icon: Icon(Icons.settings), label: '设置'),
+        ],
       ),
     );
   }
