@@ -53,7 +53,7 @@ class _ShellState extends State<Shell> {
         selectedIndex: index,
         onDestinationSelected: (i) => setState(() => index = i),
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.power_settings_new), label: '连接'),
+          NavigationDestination(icon: Icon(Icons.power_settings_new), label: '首页'),
           NavigationDestination(icon: Icon(Icons.public), label: '节点'),
           NavigationDestination(icon: Icon(Icons.settings), label: '设置'),
         ],
