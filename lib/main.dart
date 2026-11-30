@@ -8,7 +8,12 @@ import 'pages/settings_page.dart';
 
 void main() {
   final state = AppState(
-    nodeSource: FakeNodeSource(),
+    nodeSource: FallbackNodeSource(
+      HttpNodeSource([
+        'https://raw.githubusercontent.com/你的用户名/my-vpn-nodes/main/nodes.json',
+      ]),
+      FakeNodeSource(),
+    ),
     vpn: FakeVpnController(),
   )..loadNodes();
   runApp(MyApp(state: state));
@@ -44,7 +49,7 @@ class _ShellState extends State<Shell> {
     final pages = [
       HomePage(state: widget.state),
       NodesPage(state: widget.state),
-      const SettingsPage(),
+      SettingsPage(state: widget.state),
     ];
     return Scaffold(
       appBar: AppBar(title: const Text('My VPN')),
@@ -53,7 +58,7 @@ class _ShellState extends State<Shell> {
         selectedIndex: index,
         onDestinationSelected: (i) => setState(() => index = i),
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.power_settings_new), label: '首页'),
+          NavigationDestination(icon: Icon(Icons.home), label: '首页'),
           NavigationDestination(icon: Icon(Icons.public), label: '节点'),
           NavigationDestination(icon: Icon(Icons.settings), label: '设置'),
         ],
